@@ -79,6 +79,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Copy change-in Files to _includes directory
+        run: |
+          cp source/files/changes-in-* source/_includes/
+
       - name: Extract Builder.exe and Updater.exe from 7z
         run: |
           mkdir -p "$TEMP_DIR"
