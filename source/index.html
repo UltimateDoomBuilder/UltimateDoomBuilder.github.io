@@ -39,7 +39,7 @@
 				<div class="past-version">
 					<div class="version-header">
 						<div class="version-revision">Ultimate Doom Builder {{ release.tagName }}</div>
-						<div class="version-date">{{ release.changelog_date }}</div>
+						<div class="version-date">{{ release.createdAt | date: '%d %b %Y' }}</div>
 					</div>
 					<div class="version-comment">
 						{% capture changelog %}
