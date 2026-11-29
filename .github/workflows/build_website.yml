@@ -59,7 +59,7 @@ jobs:
         run: |
           # Get the tags in reverse order and download the assets, so that the newest change log files overwrite older ones
           TAGS=$(jq -r '[.[].tagName] | reverse | .[]' releases.json)
-          LATEST_TAG=$(echo "$TAGS" | tail -1)
+          LATEST_TAG=$(echo "$TAGS" | tail -1 | tr '[:upper:]' '[:lower:]')
           echo "LATEST_TAG=$LATEST_TAG" >> $GITHUB_ENV
           
           for TAG in $TAGS; do
